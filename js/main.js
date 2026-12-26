@@ -4,6 +4,31 @@
   const $  = (s,c)=> (c||document).querySelector(s);
   const $$ = (s,c)=> Array.from((c||document).querySelectorAll(s));
 
+  /* ── PRELOADER : compteur 0 → 100 % puis entrée dans le site ── */
+  (function preloader(){
+    const pre = $('#pre'), num = $('#pre-num'), bar = $('#pre .bar');
+    const finish = ()=>{
+      document.body.classList.add('ready');
+      document.body.style.overflow = '';
+      if(pre) pre.classList.add('done');
+    };
+    if(!pre || reduce){ if(pre) pre.remove(); finish(); return; }
+    document.body.style.overflow = 'hidden';
+    let p = 0;
+    const tick = setInterval(()=>{
+      p = Math.min(100, p + Math.random()*16 + 5);
+      num.textContent = Math.floor(p);
+      bar.style.width = p + '%';
+      if(p >= 100){
+        clearInterval(tick);
+        num.textContent = '100';
+        setTimeout(finish, 260);
+      }
+    }, 95);
+    // Sécurité : si l'onglet reste en arrière-plan, on ne bloque jamais le site
+    setTimeout(()=>{ if(!pre.classList.contains('done')) finish(); }, 4000);
+  })();
+
   /* ── Diagrammes de flux dessinés sur mesure ────────────────── */
   function svgFlow(d, uid){
     const marker = `arr-${uid}`;
@@ -289,7 +314,7 @@
   const copy = $('#copy-mail'), toast = $('#toast');
   let timer;
   copy?.addEventListener('click', async ()=>{
-    const mail = 'youssefsedad453@gmail.com';
+    const mail = 'youssefssadad453@gmail.com';
     try{ await navigator.clipboard.writeText(mail); }
     catch(e){ window.location.href = 'mailto:' + mail; return; }
     toast.textContent = 'E-mail copié : ' + mail;
