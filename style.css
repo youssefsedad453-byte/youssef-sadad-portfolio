@@ -1724,3 +1724,23 @@ body.ready .hero-type h1:hover .ltr{
 
 .ink-hov{background-image:none !important}
 .hero-type h1 .ltr{letter-spacing:normal}
+/* Correctif débordement titres mobile (<= 560px) */
+@media (max-width:560px){
+  .card-info{min-width:0;overflow:hidden}
+  .card-info h3{
+    font-size:clamp(22px, 6.6vw, 32px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    font-stretch:100%;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  .cta h2{
+    font-size:clamp(28px, 8.2vw, 46px);
+    line-height:.96;
+    letter-spacing:-.025em;
+    font-stretch:100%;
+    overflow-wrap:anywhere;
+  }
+  .to-top{bottom:76px} /* évite de chevaucher le bas de la barre Safari/mobile et la carte */
+}
