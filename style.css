@@ -1708,3 +1708,19 @@ body.ready .hero-type h1:hover .ltr{
 @media (prefers-reduced-motion:reduce){
   .f-big,.f-big span,.f-big:hover span,.f-big:hover span:nth-child(even){transform:none;filter:none}
 }
+/* Correctif écriture PC : netteté, accordéon et métadonnées hero */
+.hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.hero-meta .grow{margin-left:auto}
+
+.svc-body > div{overflow:hidden}
+.svc-inner{
+  overflow:visible;
+  padding:0 56px clamp(28px,3vw,44px) 90px;
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:32px;
+  max-width:1180px;
+}
+
+.ink-hov{background-image:none !important}
+.hero-type h1 .ltr{letter-spacing:normal}
