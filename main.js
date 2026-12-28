@@ -29,38 +29,42 @@
         setTimeout(finish, 320);
       }
     }, 90);
-    // Sécurité : si l'onglet reste en arrière-plan, on ne bloque jamais le site
     setTimeout(()=>{ if(!pre.classList.contains('done')) finish(); }, 4000);
   })();
 
-  /* ── Diagrammes de flux dessinés sur mesure ────────────────── */
+  /* ── Diagrammes de flux multicolores dessinés sur mesure ───── */
   function svgFlow(d, uid){
-    const marker = `arr-${uid}`;
-    const box = (x,y,w,h,label,cls,delay,dx,dy)=>`
+    const mk = (name, color)=>`
+      <marker id="arr-${uid}-${name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="${color}"/>
+      </marker>`;
+    const box = (x,y,w,h,label,cls,delay,dx,dy,accent)=>`
       <g class="wf-node" style="--d:${delay}s;--dx:${dx}px;--dy:${dy}px">
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="${cls}"/>
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="${cls}" ${accent ? `style="stroke:${accent}"` : ''}/>
         <text x="${x+12}" y="${y+h/2+4}" class="lbl">${label}</text>
       </g>`;
-    const wire = (path, delay, px, py)=>`
-      <path d="${path}" class="wire" marker-end="url(#${marker})"/>
-      <path d="${path}" class="wf-pulse" pathLength="100" style="--d:${delay}s"/>
-      <circle class="wf-pin" cx="${px}" cy="${py}" r="3.2" style="--d:${delay}s"/>`;
+    const wire = (path, delay, px, py, color, name)=>`
+      <path d="${path}" class="wire" style="stroke:${color};stroke-opacity:.55" marker-end="url(#arr-${uid}-${name})"/>
+      <path d="${path}" class="wf-pulse" pathLength="100" style="--d:${delay}s;stroke:${color}"/>
+      <circle class="wf-pin" cx="${px}" cy="${py}" r="3.4" style="--d:${delay}s;fill:${color}"/>`;
+
     return `<svg viewBox="0 0 520 292" role="img" aria-label="Diagramme : ${d.sources.join(' et ')} vers ${d.outputs.join(' et ')} via ${d.engine}">
       <defs>
-        <marker id="${marker}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#3232D2"/>
-        </marker>
+        ${mk('s1','#10B981')}
+        ${mk('s2','#06B6D4')}
+        ${mk('o1','#F59E0B')}
+        ${mk('o2','#16A34A')}
       </defs>
       <line x1="16" y1="42" x2="504" y2="42" stroke="#000000" stroke-opacity=".16" stroke-width="1"/>
       <text x="20" y="28" class="head">SOURCES</text>
       <text x="200" y="28" class="head">MOTEUR</text>
       <text x="366" y="28" class="head">SORTIES</text>
 
-      ${wire('M168 88 H182 V128 H198', 0, 168, 88)}
-      ${wire('M168 168 H182 V128 H198', 0.5, 168, 168)}
+      ${wire('M168 88 H182 V128 H198', 0,   168, 88,  '#10B981', 's1')}
+      ${wire('M168 168 H182 V128 H198', 0.5, 168, 168, '#06B6D4', 's2')}
 
-      ${box(20,64,148,48,d.sources[0],'n-src',0,-7,-8)}
-      ${box(20,144,148,48,d.sources[1],'n-src',0.5,-7,8)}
+      ${box(20,64,148,48,d.sources[0],'n-src',0,  -7,-8,'#10B981')}
+      ${box(20,144,148,48,d.sources[1],'n-src',0.5,-7,8, '#06B6D4')}
 
       <g class="wf-node wf-engine" style="--d:1.55s;--dx:0px;--dy:-9px">
         <rect x="200" y="88" width="136" height="80" rx="10" class="n-engine"/>
@@ -68,11 +72,11 @@
         <text x="268" y="143" class="eng-sub">TRAITEMENT AUTONOME</text>
       </g>
 
-      ${wire('M336 128 H352 V88 H366', 2.05, 366, 88)}
-      ${wire('M336 128 H352 V168 H366', 2.5, 366, 168)}
+      ${wire('M336 128 H352 V88 H366',  2.05, 366, 88,  '#F59E0B', 'o1')}
+      ${wire('M336 128 H352 V168 H366', 2.5,  366, 168, '#16A34A', 'o2')}
 
-      ${box(366,64,134,48,d.outputs[0],'n-out',2.65,7,-8)}
-      ${box(366,144,134,48,d.outputs[1],'n-out',3.1,7,8)}
+      ${box(366,64,134,48,d.outputs[0],'n-out',2.65,7,-8,'#F59E0B')}
+      ${box(366,144,134,48,d.outputs[1],'n-out',3.1, 7,8, '#16A34A')}
 
       <line x1="16" y1="232" x2="504" y2="232" stroke="#000000" stroke-opacity=".16" stroke-width="1"/>
       <text x="260" y="260" class="foot" text-anchor="middle">DÉCLENCHEMENT AUTOMATIQUE · CONTROLES · JOURNAL D'EXÉCUTION</text>
@@ -82,12 +86,12 @@
   const svgStyle = `<style>
     svg .head{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:1.4px;fill:#000000}
     svg .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3px;fill:#000000}
-    svg .n-src{fill:#FFFFFF;stroke:#B4B4FA;stroke-width:1.2}
-    svg .n-out{fill:#E6E6FD;stroke:#3232D2;stroke-width:1.2}
-    svg .n-engine{fill:#3232D2;stroke:#7C5CFF;stroke-width:1.5}
+    svg .n-src{fill:#FFFFFF;stroke-width:1.6}
+    svg .n-out{fill:#FFFFFF;stroke-width:1.6}
+    svg .n-engine{fill:#3232D2;stroke:#7C5CFF;stroke-width:1.8}
     svg .eng-title{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:.3px;fill:#FFFFFF;text-anchor:middle}
     svg .eng-sub{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;fill:#FFFFFF;text-anchor:middle}
-    svg .wire{fill:none;stroke:#3232D2;stroke-width:1.3;opacity:.85}
+    svg .wire{fill:none;stroke-width:1.6;stroke-linecap:round}
     svg .foot{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.1px;fill:#000000}
   </style>`;
   document.head.insertAdjacentHTML('beforeend', svgStyle);
@@ -206,9 +210,9 @@
     setTimeout(()=> stack?.querySelector('.card')?.click(), 450);
   });
 
-  /* ── HERO LETTER ENTRANCE ──────────────────────────────────── */
+  /* ── HERO LETTER ENTRANCE (stabilisé sur PC) ───────────────── */
   (function heroSplit(){
-    if(reduce) return;
+    if(reduce || window.innerWidth > 900) return;
     let i = 0;
     $$('.hero-type h1.mask > span').forEach(line=>{
       const nodes = Array.from(line.childNodes);
@@ -302,7 +306,7 @@
   }, { threshold:0.35 });
   secs.forEach(s=> sio.observe(s));
 
-  /* ── CHAPITRES ÉMOTIONNELS : repère vivant de l'étape en cours ── */
+  /* ── CHAPITRES ÉMOTIONNELS ─────────────────────────────────── */
   const hud = $('#chapter-hud');
   const chapters = $$('[data-chapter][data-emotion]').filter(el => el.classList.contains('section') || el.tagName === 'FOOTER' || el.classList.contains('hero'));
   if(hud){
@@ -387,12 +391,11 @@
     window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
-  /* ── 3D : inclinaison physique amortie (apple-design : part de la valeur affichée, interrompable) ── */
+  /* ── 3D : inclinaison physique amortie ─────────────────────── */
   if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
     function tilt3d(el, maxX, maxY, shift){
       const st = {rx:0, ry:0, px:0, py:0, tx:0, ty:0, tpx:0, tpy:0, raf:0};
       function frame(){
-        // amortissement critique : pas de rebond, départ de la position réelle à l'écran
         st.rx += (st.tx - st.rx) * .16;
         st.ry += (st.ty - st.ry) * .16;
         st.px += (st.tpx - st.px) * .16;
@@ -431,45 +434,21 @@
     if(reel) tilt3d(reel, 4, 5, 0);
   }
 
-  /* ── SURVOL DE L'ÉCRITURE : halo d'encre couleur qui suit le curseur ── */
+  /* ── SURVOL DE L'ÉCRITURE (limité aux titres courts) ───────── */
   const inkSel = [
-    '.hero-tag', '.hero-note', '.hero-meta .coords', '.hero-meta .avail',
-    '.lede', '.promise-side .dim', '.card-info p.dim', '.svc-inner p',
-    '.step p', '.benefit p', '.statement blockquote', '.cta .sub',
-    '.case-cols p', '.case-cols li', '.mgr p', '.m-col p', '.f-grid p',
     '.promise-title', '.cta h2', '.card-info h3', '.svc-head .ttl',
-    '.step h4', '.benefit h3', '.tool-logo .tl-name', '.work-name',
-    '.f-mail', '.f-grid li a', '.f-grid h5', '.eyebrow', '.chapter-cue',
-    '.tags li', '.card-tags li', '.exp .org', '.sns a', '.f-bot span'
+    '.step h4', '.benefit h3', '.tool-logo .tl-name', '.work-name'
   ].join(', ');
-  const inkEls = $$(inkSel);
-  inkEls.forEach(el => el.classList.add('ink-hov'));
-  if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
-    let activeInk = null;
-    addEventListener('pointermove', e=>{
-      const el = e.target.closest('.ink-hov');
-      if(activeInk && activeInk !== el){
-        activeInk.style.removeProperty('--mx');
-        activeInk.style.removeProperty('--my');
-        activeInk = null;
-      }
-      if(!el) return;
-      activeInk = el;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }, { passive:true });
-  }
+  $$(inkSel).forEach(el => el.classList.add('ink-hov'));
 
-  /* ── SCÈNE n8n 3D : inclinaison physique amortie au survol (apple-design) ── */
+  /* ── SCÈNE n8n 3D ──────────────────────────────────────────── */
   const n8nStage = document.getElementById('n8nStage');
-  /* Sur téléphone, les câbles s'étirent pour rejoindre exactement chaque node */
   const n8nLinks = n8nStage && n8nStage.querySelector('.n8n-links');
   const syncN8nAspect = () => {
     if(n8nLinks) n8nLinks.setAttribute('preserveAspectRatio', matchMedia('(max-width:680px)').matches ? 'none' : 'xMidYMid meet');
   };
   if(n8nLinks){ syncN8nAspect(); addEventListener('resize', syncN8nAspect, {passive:true}); }
-  if(n8nStage && window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  if(n8nStage && !reduce){
     n8nStage.style.transition = 'none';
     const t = { rx:0, ry:0, tx:0, ty:0 };
     let raf = 0;
@@ -479,24 +458,127 @@
       n8nStage.style.transform = `rotateX(${t.rx.toFixed(2)}deg) rotateY(${t.ry.toFixed(2)}deg)`;
       if(Math.abs(t.tx - t.rx) > .01 || Math.abs(t.ty - t.ry) > .01){
         raf = requestAnimationFrame(frame);
-      } else {
-        raf = 0;
-      }
+      } else { raf = 0; }
     };
     const kick = () => { if(!raf) raf = requestAnimationFrame(frame); };
-
     n8nStage.addEventListener('mousemove', e => {
       const rect = n8nStage.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - .5;
       const y = (e.clientY - rect.top) / rect.height - .5;
-      t.ty = x * 18;   // inclinaison gauche/droite
-      t.tx = -y * 14;  // inclinaison haut/bas
+      t.ty = x * 18; t.tx = -y * 14;
       kick();
+    });
+    n8nStage.addEventListener('mouseleave', () => { t.tx = 0; t.ty = 0; kick(); });
+  }
+
+  /* ── WORKFLOW INTERACTIF MULTICOLORE (#workflow-live) ──────── */
+  const board = document.getElementById('wfBoard');
+  const layer = document.getElementById('wfPathsLayer');
+  const toggleBtn = document.getElementById('wf-toggle-dock');
+  const statusEl = document.getElementById('wf-status');
+
+  if(board && layer){
+    const links = [
+      { from:'excel',    to:'n8n',      color:'#10B981' },
+      { from:'sheets',   to:'n8n',      color:'#06B6D4' },
+      { from:'n8n',      to:'powerbi',  color:'#F59E0B' },
+      { from:'n8n',      to:'whatsapp', color:'#16A34A' }
+    ];
+
+    const getChip = name => board.querySelector(`[data-node="${name}"]`);
+
+    function drawWires(){
+      const br = board.getBoundingClientRect();
+      if(!br.width || !br.height) return;
+      layer.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
+
+      layer.innerHTML = links.map((link, idx)=>{
+        const a = getChip(link.from)?.getBoundingClientRect();
+        const b = getChip(link.to)?.getBoundingClientRect();
+        if(!a || !b) return '';
+
+        const aCenterX = a.left + a.width / 2;
+        const bCenterX = b.left + b.width / 2;
+        const horizontal = Math.abs(bCenterX - aCenterX) > 40;
+
+        let x1, y1, x2, y2, d;
+        if(horizontal){
+          x1 = (aCenterX < bCenterX ? a.right : a.left) - br.left;
+          y1 = a.top + a.height / 2 - br.top;
+          x2 = (aCenterX < bCenterX ? b.left : b.right) - br.left;
+          y2 = b.top + b.height / 2 - br.top;
+          const cx = (x1 + x2) / 2;
+          d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+        } else {
+          x1 = aCenterX - br.left;
+          y1 = (a.top < b.top ? a.bottom : a.top) - br.top;
+          x2 = bCenterX - br.left;
+          y2 = (a.top < b.top ? b.top : b.bottom) - br.top;
+          const cy = (y1 + y2) / 2;
+          d = `M ${x1} ${y1} C ${x1} ${cy}, ${x2} ${cy}, ${x2} ${y2}`;
+        }
+
+        return `
+          <path class="wf-wire-bg" d="${d}" style="stroke:${link.color};stroke-opacity:.26" />
+          <path class="wf-wire-flow" d="${d}" style="stroke:${link.color};animation-delay:${idx * 0.45}s" />
+        `;
+      }).join('');
+    }
+
+    let detached = false;
+    function setDetached(state){
+      detached = state;
+      board.classList.toggle('detached', detached);
+      if(statusEl) statusEl.textContent = detached ? 'Mode : Nœuds détachés' : 'Mode : Workflow assemblé';
+      let frames = 0;
+      const tick = ()=>{
+        drawWires();
+        if(++frames < 24) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    toggleBtn?.addEventListener('click', ()=> setDetached(!detached));
+
+    let active = null, startX = 0, startY = 0, origLeftPx = 0, origTopPx = 0;
+    board.addEventListener('pointerdown', e=>{
+      const chip = e.target.closest('.wf-chip');
+      if(!chip) return;
+      const br = board.getBoundingClientRect();
+      const cr = chip.getBoundingClientRect();
+      active = chip;
+      chip.setPointerCapture(e.pointerId);
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeftPx = cr.left + cr.width / 2 - br.left;
+      origTopPx = cr.top + cr.height / 2 - br.top;
+      chip.style.transition = 'none';
     });
 
-    n8nStage.addEventListener('mouseleave', () => {
-      t.tx = 0; t.ty = 0;
-      kick();
+    board.addEventListener('pointermove', e=>{
+      if(!active) return;
+      const br = board.getBoundingClientRect();
+      const nextX = Math.min(br.width - 70, Math.max(70, origLeftPx + (e.clientX - startX)));
+      const nextY = Math.min(br.height - 40, Math.max(40, origTopPx + (e.clientY - startY)));
+      active.style.left = `${nextX}px`;
+      active.style.top = `${nextY}px`;
+      drawWires();
     });
+
+    const releaseChip = ()=>{
+      if(!active) return;
+      active.style.transition = '';
+      active = null;
+    };
+    board.addEventListener('pointerup', releaseChip);
+    board.addEventListener('pointercancel', releaseChip);
+
+    if('ResizeObserver' in window){ new ResizeObserver(drawWires).observe(board); }
+    window.addEventListener('resize', drawWires, { passive:true });
+    setTimeout(drawWires, 120);
+
+    if(!reduce){
+      setInterval(()=>{ if(!active) setDetached(!detached); }, 6000);
+    }
   }
 })();
