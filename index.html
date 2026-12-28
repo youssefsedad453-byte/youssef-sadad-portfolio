@@ -1,664 +1,204 @@
-/* ============================================================
-   YOUSSEF SADAD — Premium portfolio system
-   Light, structured, refined motion + workflow multicolore
-   ============================================================ */
-:root{
-  --bg:#FBFAFF;
-  --bg-2:#FFFFFF;
-  --bg-3:#F1F1FE;
-  --bg-alt:#F4F4FB;
-  --ink:#16161A;
-  --ink-dim:#585861;
-  --ink-soft:#7A7A84;
-  --line:rgba(22,22,26,.10);
-  --line-strong:rgba(22,22,26,.82);
-  --accent:#3232D2;
-  --accent-2:#6363E8;
-  --accent-warm:#9A9AE6;
-  --accent-pale:#E0E0FD;
-  --glow:rgba(50,50,210,.10);
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Sadad — Contrôle de Gestion & Automatisation</title>
+<meta name="description" content="Youssef Sadad, contrôleur de gestion diplômé de l'ENCG Dakhla. J'automatise les reportings financiers, les stocks, la comptabilité et les processus avec n8n, l'IA générative et Power BI.">
+<meta property="og:title" content="Youssef Sadad — Contrôle de Gestion & Automatisation">
+<meta property="og:description" content="Reportings, stocks, comptabilité et trésorerie — automatisés avec n8n, l'IA générative et Power BI.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBFAFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233232D2'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23fff'%3EYS%3C/text%3E%3Ccircle cx='52' cy='14' r='5' fill='%2310B981'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#top">Aller au contenu</a>
 
-  /* Échelle cobalt précise — couleur principale #3232D2 */
-  --blue-950:#0F0F42;
-  --blue-900:#1B1B8A;
-  --blue-800:#2222A8;
-  --blue-700:#2828B8;
-  --blue-600:#3232D2;
-  --blue-500:#4F4FE8;
-  --blue-400:#6363E8;
-  --blue-300:#8E8EF5;
-  --blue-200:#B4B4FA;
-  --blue-100:#E0E0FD;
-  --blue-50:#F1F1FE;
+<div id="pre" aria-hidden="true">
+  <div class="pre-brand">Youssef Sadad — Portfolio</div>
+  <div class="pct"><span id="pre-num">0</span><sup>%</sup></div>
+  <div class="pre-line"><span></span></div>
+  <div class="bar"></div>
+</div>
 
-  /* Accents secondaires mesurés + palette workflow multicolore */
-  --violet:#7C5CFF;   /* IA & n8n */
-  --cyan:#06B6D4;     /* circulation des données */
-  --mint:#10B981;     /* flux vert / WhatsApp / Sheets */
-  --amber:#F59E0B;    /* repères chiffrés / Power BI */
-  --emerald:#1D6F42;  /* Excel */
-  --glass:rgba(251,250,255,.72);
-  --glass-edge:rgba(255,255,255,.78);
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Youssef Sadad — Accueil">YOUSSEF <span class="lname">SADAD</span><span class="dot"></span></a>
+  <nav class="nav-links" aria-label="Navigation principale">
+    <a href="#top" class="on">Accueil</a>
+    <a href="#studio">Profil</a>
+    <a href="#services">Services</a>
+    <a href="#workflows">Workflows</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <div class="clock"><span class="live"></span><span id="clock">Berrechid — --:--:--</span></div>
+    <a href="CV%20youssef%20sadad.pdf" target="_blank" rel="noopener" class="btn btn-sm">Mon CV <span class="arw">↗</span></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
 
-  --display:"Archivo",-apple-system,"Helvetica Neue",sans-serif;
-  --body:"Inter Tight",-apple-system,"Helvetica Neue",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Navigation mobile">
+    <a href="#top" class="big">Accueil</a>
+    <a href="#studio" class="big">Profil</a>
+    <a href="#services" class="big">Services</a>
+    <a href="#workflows" class="big">Workflows</a>
+    <a href="#parcours" class="big">Parcours</a>
+    <a href="#contact" class="big">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a href="mailto:youssefsedad453@gmail.com">youssefsedad453@gmail.com</a>
+    <a href="tel:+212627043154">+212 6 27 04 31 54</a>
+    <a href="CV%20youssef%20sadad.pdf" target="_blank" rel="noopener">CV PDF ↗</a>
+  </div>
+</div>
 
-  --pad:clamp(20px,4.5vw,72px);
-  --sec:clamp(88px,9vw,150px);
-  --ease:cubic-bezier(.22,1,.36,1);
-  --ease-out:cubic-bezier(.16,1,.3,1);
-  --ease-smooth:cubic-bezier(.45,0,.15,1);
-  --nav-h:78px;
-  --radius:16px;
-  --shadow:0 10px 40px rgba(22,22,26,.05);
-  --shadow-lg:0 24px 70px rgba(50,50,210,.10);
-}
+<main id="top">
+  <section class="hero wrap" data-chapter="01" data-emotion="Anticipation">
+    <div class="orb3d" aria-hidden="true"><div class="orb3d-stage">
+      <span class="core"></span><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+    </div></div>
+    <div class="hero-type rv in">
+      <div class="chapter-cue"><span class="ch-n">01</span><span class="ch-e">Anticipation</span><i></i></div>
+      <p class="hero-tag"><span class="tag-dot" aria-hidden="true"></span>Contrôle de gestion &amp; automatisation — Berrechid, Maroc</p>
+      <h1 class="display mask"><span>AUTOMATISER</span></h1>
+      <div class="l2">
+        <h1 class="display mask"><span>LE CONTRÔLE<span class="dot">.</span></span></h1>
+        <p class="hero-note rv rv-d3">Contrôleur de gestion diplômé de l'ENCG Dakhla en Audit et Contrôle de Gestion. <b>Je construis des workflows qui facilitent le travail de vos équipes</b> : reportings, stocks, comptabilité et processus financiers automatisés avec <b>n8n</b>, <b>l'IA générative</b> et <b>Power BI</b>.</p>
+      </div>
+    </div>
 
-/* ============================================================
-   RESET + BASE
-   ============================================================ */
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:clamp(15px,1.05vw,17px);
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-body::before{
-  content:"";position:fixed;top:-18vh;right:-8vw;width:min(58vw,760px);height:min(58vw,760px);
-  background:radial-gradient(circle at 30% 30%, rgba(50,50,210,.11) 0%, rgba(124,92,255,.07) 32%, rgba(6,182,212,.04) 52%, transparent 70%);
-  pointer-events:none;z-index:0;filter:blur(10px);
-}
-body::after{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode:multiply;
-}
-img,svg,video{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4,p,figure,ul{margin:0}
-ul{list-style:none;padding:0}
-::selection{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+    <div class="hero-meta rv rv-d2">
+      <div class="coords">
+        <span class="k">Base</span><span>Berrechid, Maroc</span>
+        <span class="k">Tél</span><a href="tel:+212627043154">+212 6 27 04 31 54</a>
+        <span class="k">Mail</span><a href="mailto:youssefsedad453@gmail.com">youssefsedad453@gmail.com</a>
+      </div>
+      <div class="avail"><span class="pip" aria-hidden="true"></span><span>Disponible pour un poste en contrôle de gestion, finance ou automatisation.</span></div>
+    </div>
 
-.wrap{padding-inline:var(--pad);position:relative;z-index:1}
-.section{padding-block:var(--sec);position:relative}
-.skip{position:fixed;left:-9999px;top:12px;z-index:300;background:var(--ink);color:#fff;padding:10px 16px;border-radius:100px;font-family:var(--mono);font-size:12px}
-.skip:focus{left:16px}
+    <section class="n8n-3d-section" id="automation-3d" aria-label="Workflow n8n 3D interactif">
+      <div class="n8n-stage" id="n8nStage">
+        <svg class="n8n-links" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet">
+          <path class="link-base cable-green" d="M 170 110 C 260 110, 290 210, 400 210" />
+          <path class="link-flow cable-green" d="M 170 110 C 260 110, 290 210, 400 210" />
+          <path class="link-base cable-cyan" d="M 170 310 C 260 310, 290 210, 400 210" />
+          <path class="link-flow cable-cyan delay-1" d="M 170 310 C 260 310, 290 210, 400 210" />
+          <path class="link-base cable-amber" d="M 400 210 C 510 210, 540 110, 630 110" />
+          <path class="link-flow cable-amber delay-2" d="M 400 210 C 510 210, 540 110, 630 110" />
+          <path class="link-base cable-violet" d="M 400 210 C 510 210, 540 310, 630 310" />
+          <path class="link-flow cable-violet delay-3" d="M 400 210 C 510 210, 540 310, 630 310" />
+        </svg>
 
-.eyebrow{
-  font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--ink);
-  display:flex;align-items:center;gap:12px;
-}
-.eyebrow::before{
-  content:"";width:8px;height:8px;border-radius:50%;
-  background:linear-gradient(135deg,var(--mint),var(--blue-600));
-  box-shadow:0 0 0 5px rgba(16,185,129,.12);
-  flex:none;
-}
-.display{
-  font-family:var(--display);
-  font-weight:800;
-  font-stretch:112%;
-  line-height:.86;
-  letter-spacing:-.04em;
-  text-transform:uppercase;
-}
-.lede{
-  font-size:clamp(17px,1.65vw,23px);
-  line-height:1.55;
-  letter-spacing:-.01em;
-  max-width:34ch;
-  color:var(--ink-dim);
-}
-.dim{color:var(--ink-dim)}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+        <div class="n8n-node node-left-top" style="--z: 35px;">
+          <span class="badge-excel wf-badge">X</span>
+          <div><strong>Excel / ERP</strong><small>Sage • Exports</small></div>
+        </div>
+        <div class="n8n-node node-left-bottom" style="--z: 50px;">
+          <span class="badge-sheets wf-badge">GS</span>
+          <div><strong>Google Sheets</strong><small>Données live</small></div>
+        </div>
+        <div class="n8n-node node-center" style="--z: 85px;">
+          <div class="n8n-logo-mark">
+            <span class="circle c1"></span><span class="line l1"></span><span class="circle c2"></span><span class="line l2"></span><span class="circle c3"></span>
+          </div>
+          <strong>n8n AI Agent</strong><small>IA • Workflow</small>
+        </div>
+        <div class="n8n-node node-right-top" style="--z: 45px;">
+          <span class="badge-powerbi wf-badge">BI</span>
+          <div><strong>Power BI</strong><small>KPI &amp; Reporting</small></div>
+        </div>
+        <div class="n8n-node node-right-bottom" style="--z: 60px;">
+          <span class="badge-whatsapp wf-badge">WA</span>
+          <div><strong>WhatsApp</strong><small>Alertes &amp; PDF</small></div>
+        </div>
+      </div>
+    </section>
+  </section>
 
-/* ============================================================
-   PRELOADER
-   ============================================================ */
-#pre{
-  position:fixed;inset:0;z-index:220;background:#F8F8FE;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:transform 1s cubic-bezier(.76,0,.24,1), opacity .6s ease;
-}
-#pre.done{transform:translateY(-105%);pointer-events:none}
-#pre .pre-brand{
-  position:absolute;top:clamp(20px,3vw,36px);left:var(--pad);
-  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
-}
-#pre .pct{
-  font-family:var(--display);font-weight:900;font-stretch:120%;
-  font-size:clamp(72px,17vw,220px);line-height:.85;letter-spacing:-.06em;
-  color:var(--ink);position:relative;
-}
-#pre .pct sup{font-size:.26em;vertical-align:super;color:var(--accent);margin-left:.08em;font-weight:800}
-#pre .pre-line{
-  margin-top:28px;width:min(280px,60vw);height:1px;background:rgba(22,22,26,.12);position:relative;overflow:hidden;
-}
-#pre .pre-line span{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--mint),var(--accent),var(--violet));height:100%}
-#pre .bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--mint),var(--accent),var(--amber));width:0;transition:width .12s linear}
+  <section class="section wrap" id="studio" data-chapter="04" data-emotion="Clarté">
+    <div class="grid-2">
+      <div class="rv">
+        <p class="eyebrow">Qui je suis</p>
+        <div class="since-row" style="margin-top:26px">
+          <span class="since" data-count="2022" data-plain>2022</span>
+          <span class="eyebrow" style="padding-bottom:14px">depuis</span>
+        </div>
+      </div>
+      <div class="rv rv-d1" style="align-self:end">
+        <p class="lede">Je connais les processus financiers de l'intérieur : stocks, inventaires, reportings, écarts budgétaires, comptabilité et trésorerie.</p>
+        <a href="#workflows" class="btn" style="margin-top:28px">Voir les workflows <span class="arw">↗</span></a>
+      </div>
+    </div>
+    <div class="stats rv rv-d2">
+      <div class="stat"><div class="num"><span data-count="3">0</span><sup>+</sup></div><div class="lbl">ANNÉES D'EXPÉRIENCE</div></div>
+      <div class="stat"><div class="num"><span data-count="7">0</span></div><div class="lbl">DOMAINES AUTOMATISÉS</div></div>
+      <div class="stat"><div class="num"><span data-count="4">0</span></div><div class="lbl">EXPÉRIENCES TERRAIN</div></div>
+      <div class="stat"><div class="num"><span data-count="4">0</span></div><div class="lbl">LANGUES</div></div>
+    </div>
+  </section>
 
-/* reveal */
-.rv{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease);will-change:opacity,transform}
-.rv.in{opacity:1;transform:none}
-.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes fadeSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-14px) scale(1.03)}}
+  <section class="section wrap" id="services" data-chapter="05" data-emotion="Maîtrise">
+    <div id="svcList">
+      <div class="svc">
+        <button class="svc-head" aria-expanded="false"><span class="idx">01</span><span class="ttl">Reportings financiers</span><span class="sign"></span></button>
+        <div class="svc-body"><div><div class="svc-inner">
+          <span></span>
+          <p>Collecte, consolidation et mise à jour automatique des reportings et tableaux de bord financiers.</p>
+          <ul class="tags"><li>n8n</li><li>Power BI</li><li>Excel</li><li>Sage</li><li>SAP</li></ul>
+        </div></div></div>
+      </div>
+    </div>
+  </section>
 
-/* line-mask reveal for big type */
-.mask{display:block;overflow:hidden;padding-bottom:.06em}
-.mask>span{display:block;transform:translateY(108%);transition:transform 1.15s cubic-bezier(.16,1,.3,1)}
-.in .mask>span,.mask.in>span{transform:none}
+  <section class="section wrap" id="workflows" data-chapter="06" data-emotion="Fluidité">
+    <div class="stack" id="stack"></div>
+  </section>
 
-/* buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:12px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
-  padding:16px 28px;border:1px solid rgba(50,50,210,.45);border-radius:100px;
-  position:relative;overflow:hidden;isolation:isolate;background:transparent;
-  transition:color .45s var(--ease),border-color .45s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease);
-  white-space:nowrap;
-}
-.btn::before{
-  content:"";position:absolute;inset:-1px;z-index:-1;
-  background:linear-gradient(135deg,var(--blue-600),var(--violet) 65%,var(--mint));
-  transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1);
-}
-.btn:hover{color:#fff;border-color:transparent;transform:translateY(-3px);box-shadow:0 16px 36px rgba(50,50,210,.22)}
-.btn:active{transform:scale(.97);transition:transform 100ms ease-out}
-.btn:hover::before{transform:none}
-.btn .arw{transition:transform .45s var(--ease)}
-.btn:hover .arw{transform:translateX(5px)}
-.btn-sm{padding:12px 20px;font-size:11px}
-.btn-solid{background:linear-gradient(135deg,var(--blue-600),var(--blue-700));border-color:var(--blue-600);color:#fff;box-shadow:0 8px 24px rgba(50,50,210,.18)}
-.btn-solid::before{background:linear-gradient(135deg,var(--blue-500),var(--violet) 55%,var(--mint))}
-.btn-solid:hover{box-shadow:0 18px 40px rgba(50,50,210,.28)}
+  <section class="wrap" id="contact" data-chapter="09" data-emotion="Ouverture" style="padding-bottom:var(--sec)">
+    <div class="cta rv">
+      <div class="glow"></div>
+      <h2 class="display" style="margin-top:24px">AUTOMATISONS<br>VOTRE QUOTIDIEN.</h2>
+      <div class="row">
+        <a href="mailto:youssefsedad453@gmail.com" class="btn btn-solid">youssefsedad453@gmail.com <span class="arw">↗</span></a>
+        <button type="button" class="btn" id="copy-mail">Copier l'e-mail</button>
+      </div>
+    </div>
+  </section>
+</main>
 
-/* ============================================================
-   NAV
-   ============================================================ */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-  padding-inline:var(--pad);
-  transition:background .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease);
-  border-bottom:1px solid transparent;
-}
-.nav.stuck{
-  background:var(--glass);
-  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
-  border-bottom-color:rgba(50,50,210,.08);
-  box-shadow:0 4px 30px rgba(50,50,210,.05), inset 0 1px 0 var(--glass-edge);
-}
-.nav.hide{transform:translateY(-100%)}
-.nav .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--mint),var(--blue-600),var(--violet),var(--amber));transition:width .1s linear;z-index:2}
-.logo{
-  font-family:var(--display);font-weight:900;font-stretch:118%;
-  font-size:18px;letter-spacing:-.02em;text-transform:uppercase;
-  display:flex;align-items:center;gap:10px;white-space:nowrap;
-}
-.logo .lname{color:var(--accent)}
-.logo .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--accent));flex:none;box-shadow:0 0 0 4px rgba(16,185,129,.14)}
-.nav-links{display:flex;align-items:center;gap:4px}
-.nav-links a{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-  padding:10px 14px;border-radius:100px;color:var(--ink-dim);
-  transition:background .35s var(--ease),color .35s var(--ease),transform .25s var(--ease);
-  position:relative;
-}
-.nav-links a:hover{background:rgba(50,50,210,.05);color:var(--ink);transform:translateY(-1px)}
-.nav-links a.on{color:var(--accent)}
-.nav-right{display:flex;align-items:center;gap:14px}
-.clock{
-  font-family:var(--mono);font-size:11px;color:var(--ink-dim);
-  display:flex;align-items:center;gap:9px;white-space:nowrap;letter-spacing:.06em;
-}
-.clock .live{
-  width:6px;height:6px;border-radius:50%;background:var(--mint);
-  box-shadow:0 0 0 4px rgba(16,185,129,.22);
-  animation:pulse 2.4s infinite;
-}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(16,185,129,.22)}50%{box-shadow:0 0 0 8px rgba(16,185,129,.08)}}
-.burger{display:none;width:46px;height:46px;border:1px solid rgba(50,50,210,.35);border-radius:50%;position:relative;background:rgba(255,255,255,.5);backdrop-filter:blur(8px)}
-.burger i{position:absolute;left:14px;width:16px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),top .4s var(--ease)}
-.burger i:first-child{top:19px}
-.burger i:last-child{top:25px}
-.burger.x i:first-child{top:22px;transform:rotate(45deg)}
-.burger.x i:last-child{top:22px;transform:rotate(-45deg)}
+<footer class="wrap" data-chapter="10" data-emotion="Signature">
+  <div class="f-bot">
+    <span>© <span id="yr">2026</span> YOUSSEF SADAD. Tous droits réservés.</span>
+    <span id="clock2">--:--:--</span>
+  </div>
+</footer>
 
-.menu{
-  position:fixed;inset:0;z-index:99;background:rgba(251,250,255,.96);backdrop-filter:blur(20px);
-  padding:calc(var(--nav-h) + 24px) var(--pad) var(--pad);
-  display:flex;flex-direction:column;justify-content:space-between;
-  clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1);
-}
-.menu.open{clip-path:inset(0 0 0 0)}
-.menu a.big{
-  font-family:var(--display);font-weight:800;font-stretch:112%;text-transform:uppercase;
-  font-size:clamp(40px,11vw,76px);line-height:1.04;letter-spacing:-.035em;
-  display:block;padding:8px 0;border-bottom:1px solid var(--line);
-  transition:color .3s var(--ease), padding-left .35s var(--ease);
-}
-.menu a.big:hover{color:var(--accent);padding-left:8px}
-.menu .m-foot{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.06em}
+<dialog class="modal" id="wf-modal" aria-labelledby="m-title">
+  <div class="modal-inner">
+    <button class="modal-close" id="m-close" aria-label="Fermer">Fermer ×</button>
+    <p class="eyebrow" id="m-kicker"></p>
+    <h2 class="display" id="m-title"></h2>
+    <p class="m-intro" id="m-intro"></p>
+    <div class="m-compare">
+      <div class="m-col"><span class="mono">AVANT · TÂCHE MANUELLE</span><p id="m-before"></p></div>
+      <div class="m-col accent"><span class="mono">APRÈS · WORKFLOW</span><p id="m-after"></p></div>
+    </div>
+    <p class="m-gain" id="m-gain"></p>
+    <ul class="tags" id="m-tools"></ul>
+    <a href="#contact" class="btn btn-solid" id="m-cta">Discuter de ce workflow <span class="arw">↗</span></a>
+  </div>
+</dialog>
 
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero{
-  padding-top:calc(var(--nav-h) + clamp(44px,6vw,96px));
-  padding-bottom:clamp(40px,5vw,72px);
-  overflow:clip;
-}
-.hero::before{
-  content:"";position:absolute;top:8%;left:55%;width:min(42vw,560px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 40% 40%, rgba(99,99,232,.20), rgba(16,185,129,.11) 38%, rgba(245,158,11,.06) 58%, transparent 72%);
-  filter:blur(20px);pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite;
-}
-.hero-type{position:relative;z-index:1}
-.hero-tag{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-dim);margin-bottom:22px;padding:10px 16px;
-  background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:100px;
-  backdrop-filter:blur(8px);
-}
-.hero-tag .tag-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse 2.4s infinite}
-.hero-type h1{font-size:clamp(42px,8.6vw,132px);font-stretch:116%;font-weight:900}
-.hero-type > h1{font-size:clamp(38px,7.2vw,112px)}
-.hero-type h1 .dot{color:var(--accent)}
-.hero-type h1{--wave-step:.042s}
-.hero-type h1 .ltr{display:inline-block;animation:ltrWave 1.4s var(--ease) both;animation-delay:calc(var(--i) * var(--wave-step) + .2s);animation-play-state:paused}
-.hero-type h1 .ltr.sp{animation:none;opacity:1}
-body.ready .hero-type h1 .ltr{animation-play-state:running}
-@keyframes ltrWave{0%{transform:translateY(.18em) rotateX(20deg);opacity:0;filter:blur(4px)}60%{transform:translateY(-.02em);opacity:1;filter:blur(0)}100%{transform:translateY(0);opacity:1;filter:blur(0)}}
-.hero-type .l2{display:flex;flex-direction:column;align-items:flex-start;gap:20px;flex-wrap:wrap}
-.hero-note{max-width:640px;padding-bottom:0;margin-left:0}
-.hero-note p{font-size:15px;line-height:1.75;color:var(--ink-dim)}
-.hero-cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
-.hero-meta{
-  margin-top:clamp(34px,4.5vw,58px);
-  padding-top:22px;border-top:1px solid var(--line);
-  display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;
-}
-.hero-meta .coords{
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  line-height:2;color:var(--ink-dim);
-  display:grid;grid-template-columns:auto 1fr;gap:2px 18px;
-}
-.hero-meta .coords .k{color:var(--ink-soft)}
-.hero-meta .coords a{border-bottom:1px solid rgba(50,50,210,.3);transition:color .3s,border-color .3s}
-.hero-meta .coords a:hover{color:var(--accent);border-color:var(--accent)}
-.avail{
-  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink);display:flex;align-items:flex-start;gap:10px;
-  max-width:300px;text-align:left;line-height:1.9;
-  padding:14px 18px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:12px;
-}
-.avail .pip{width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none;margin-top:6px;box-shadow:0 0 0 5px rgba(16,185,129,.18)}
-
-/* hero visual frame */
-.reel{
-  position:relative;margin-top:clamp(28px,4vw,56px);
-  border-radius:20px;overflow:hidden;
-  background:linear-gradient(180deg,#FFFFFF 0%, #F1F1FE 100%);
-  aspect-ratio:16/7;border:1px solid rgba(50,50,210,.14);
-  box-shadow:0 30px 90px rgba(50,50,210,.10), 0 2px 0 rgba(255,255,255,.8) inset;
-  animation:floatY 8s ease-in-out infinite;
-  display:flex;flex-direction:column;
-  transition:box-shadow .6s var(--ease), transform .6s var(--ease);
-}
-.reel:hover{box-shadow:0 40px 100px rgba(50,50,210,.14), 0 2px 0 rgba(255,255,255,.9) inset}
-.reel .ph,.reel .cover{position:relative;flex:1;min-height:0}
-.reel .ph{display:grid;place-items:center;padding:clamp(18px,2.8vw,42px);overflow:hidden;background:transparent}
-.reel .ph::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 70% 20%, rgba(99,99,232,.12), transparent 50%),
-             radial-gradient(ellipse at 20% 80%, rgba(16,185,129,.08), transparent 45%);
-  pointer-events:none;
-}
-.reel .ph svg{width:100%;height:100%;max-width:980px;position:relative;z-index:1}
-.reel-ui{
-  flex:none;display:flex;align-items:center;justify-content:space-between;
-  padding:12px clamp(16px,2.4vw,28px);gap:12px;
-  background:rgba(255,255,255,.72);backdrop-filter:blur(10px);
-  border-top:1px solid rgba(22,22,26,.08);
-}
-.reel-ui .tag{
-  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-dim);background:rgba(255,255,255,.86);border:1px solid rgba(22,22,26,.1);
-  padding:9px 14px;border-radius:100px;white-space:nowrap;
-}
-.reel-ui .tag .acc{color:var(--mint)}
-
-.scroll-cue{
-  margin-top:26px;display:flex;align-items:center;gap:16px;
-  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);
-}
-.scroll-cue .line{width:56px;height:1px;background:rgba(22,22,26,.2);position:relative;overflow:hidden}
-.scroll-cue .line::after{
-  content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,var(--mint),var(--accent));
-  animation:scan 1.8s var(--ease) infinite;
-}
-@keyframes scan{to{left:120%}}
-.scroll-cue .arr{display:inline-block;animation:bob 1.8s ease-in-out infinite;color:var(--accent)}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-
-/* ============================================================
-   MARQUEE
-   ============================================================ */
-.marq{
-  border-block:1px solid var(--line);
-  overflow:hidden;padding-block:clamp(16px,1.8vw,24px);
-  display:flex;gap:0;background:rgba(255,255,255,.7);
-  position:relative;z-index:1;
-}
-.marq-track{
-  display:flex;flex:none;gap:clamp(28px,4vw,60px);padding-right:clamp(28px,4vw,60px);
-  animation:slide 32s linear infinite;
-  font-family:var(--display);font-weight:800;font-stretch:112%;text-transform:uppercase;
-  font-size:clamp(22px,4vw,56px);letter-spacing:-.03em;white-space:nowrap;
-  align-items:center;
-}
-.marq:hover .marq-track{animation-play-state:paused}
-.marq-track span{display:flex;align-items:center;gap:clamp(28px,4vw,60px)}
-.marq-track i{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--violet));flex:none}
-.marq-track em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(22,22,26,.45)}
-@keyframes slide{to{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.marq-track{animation:none}}
-
-@media (max-width:860px){
-  .marq{padding-block:14px}
-  .marq-track{animation:slide 22s linear infinite;font-size:clamp(20px,6vw,30px);gap:22px;padding-right:22px}
-  .marq-track span{gap:22px}
-}
-@media (max-width:560px){
-  .marq-track{animation-duration:18s;font-size:22px;gap:18px;padding-right:18px}
-  .marq-track span{gap:18px}
-}
-
-/* ============================================================
-   STATEMENT / ABOUT
-   ============================================================ */
-.statement{border-bottom:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(255,255,255,.5))}
-.stmt-grid{
-  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr);
-  gap:clamp(28px,5vw,100px);align-items:end;
-}
-.stmt-left .eyebrow{margin-bottom:22px}
-.big-year{
-  font-family:var(--display);font-weight:900;font-stretch:125%;
-  font-size:clamp(92px,14vw,240px);line-height:.8;letter-spacing:-.055em;
-  color:transparent;-webkit-text-stroke:1.5px rgba(22,22,26,.82);
-  margin-top:10px;user-select:none;
-  transition:color .5s var(--ease);
-}
-.big-year:hover{color:rgba(50,50,210,.06)}
-.stmt-right .lede{max-width:640px;margin-bottom:40px;font-size:clamp(19px,2.1vw,30px);color:var(--ink);line-height:1.45}
-.stats{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:28px;padding-top:32px;border-top:1px solid var(--line);
-}
-.stat{padding:6px 0}
-.stat .n{
-  font-family:var(--display);font-weight:800;font-stretch:110%;
-  font-size:clamp(40px,4.5vw,72px);line-height:.95;letter-spacing:-.04em;
-  background:linear-gradient(135deg,var(--ink) 30%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.stat .n sup{font-size:.52em;color:var(--accent);-webkit-text-fill-color:var(--accent)}
-.stat p{margin-top:14px;font-size:13px;line-height:1.75;color:var(--ink-dim);max-width:22ch}
-
-/* ============================================================
-   SERVICES / ACCORDION
-   ============================================================ */
-.services{background:transparent}
-.sec-head{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  gap:32px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,60px);
-}
-.sec-head .left{max-width:780px}
-.sec-head .eyebrow{margin-bottom:20px}
-.sec-head h2{font-size:clamp(34px,5.2vw,82px)}
-.sec-head .right{max-width:380px;margin-left:auto}
-.sec-head .right p{font-size:15px;line-height:1.85;color:var(--ink-dim)}
-
-.accordion{border-top:1px solid var(--line)}
-.svc{border-bottom:1px solid var(--line);transition:background .4s var(--ease)}
-.svc:hover{background:rgba(255,255,255,.5)}
-.svc-head{
-  width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) 56px;
-  align-items:start;gap:18px;padding:clamp(22px,2.8vw,36px) 0;
-  text-align:left;cursor:pointer;
-}
-.svc-num{
-  font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent);
-  padding-top:.6em;transition:transform .35s var(--ease);
-}
-.svc:hover .svc-num{transform:translateX(4px)}
-.svc-name{
-  font-family:var(--display);font-weight:800;font-stretch:112%;text-transform:uppercase;
-  font-size:clamp(24px,3.5vw,56px);line-height:.96;letter-spacing:-.03em;
-  transition:color .35s var(--ease), transform .35s var(--ease);
-}
-.svc:hover .svc-name{transform:translateX(4px)}
-.svc.open .svc-name{color:var(--accent)}
-.svc-toggle{
-  width:46px;height:46px;border:1px solid rgba(50,50,210,.28);border-radius:50%;
-  margin-left:auto;position:relative;flex:none;transition:transform .5s var(--ease),background .4s,border-color .4s,box-shadow .4s;
-  background:rgba(255,255,255,.6);
-}
-.svc-toggle::before,.svc-toggle::after{
-  content:"";position:absolute;top:50%;left:50%;width:14px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:background .4s;
-}
-.svc-toggle::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease),background .4s}
-.svc.open .svc-toggle{transform:rotate(180deg);background:var(--accent);border-color:var(--accent);box-shadow:0 10px 24px rgba(50,50,210,.2)}
-.svc.open .svc-toggle::before,.svc.open .svc-toggle::after{background:#fff}
-.svc.open .svc-toggle::after{transform:translate(-50%,-50%) rotate(0deg)}
-.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
-.svc.open .svc-body{grid-template-rows:1fr}
-.svc-inner{overflow:hidden}
-.svc-content{
-  padding:0 56px clamp(28px,3vw,44px) 90px;
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;
-  max-width:1180px;
-}
-.svc-desc{font-size:16px;line-height:1.9;color:var(--ink-dim);max-width:60ch}
-.svc-tags{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
-.svc-tags span{
-  font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-  padding:10px 14px;border:1px solid var(--line);border-radius:100px;color:var(--ink-dim);
-  background:#fff;transition:all .3s var(--ease);
-}
-.svc-tags span:hover{border-color:rgba(50,50,210,.3);color:var(--accent);transform:translateY(-2px)}
-
-/* ============================================================
-   WORKS / WORKFLOWS + CÂBLES MULTICOLORES
-   ============================================================ */
-.works{background:linear-gradient(180deg, rgba(241,241,254,.55) 0%, rgba(251,250,255,0) 100%)}
-.works .sec-head{margin-bottom:clamp(24px,3vw,40px)}
-.work-list{display:flex;flex-direction:column}
-.work{
-  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-  min-height:clamp(480px,56vw,740px);
-  border-top:1px solid var(--line);
-  position:sticky;top:calc(var(--nav-h) + 12px);
-  background:var(--bg-2);
-  overflow:hidden;border-radius:2px;
-  box-shadow:0 1px 0 rgba(255,255,255,.8) inset;
-}
-.work-visual{
-  position:relative;overflow:hidden;
-  background:linear-gradient(165deg,#F4F4FF 0%,#E8E8FD 55%,#F5F5FC 100%);
-  border-right:1px solid var(--line);
-  display:flex;flex-direction:column;
-}
-.work-visual .ph{
-  position:absolute;inset:0;display:grid;place-items:center;
-  padding:clamp(20px,3vw,54px);color:var(--ink);
-  transition:transform 1s cubic-bezier(.22,1,.36,1);
-}
-.work:hover .work-visual .ph{transform:scale(1.025)}
-.work-visual .ph svg{width:100%;height:100%;max-width:760px;max-height:560px}
-.work-visual .ph::after{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 65% 55% at 20% 15%, rgba(16,185,129,.10), transparent 60%),
-    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(245,158,11,.08), transparent 60%);
-  pointer-events:none;
-}
-.work-visual .cap{
-  position:absolute;left:22px;bottom:22px;z-index:2;
-  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-dim);display:flex;align-items:center;gap:10px;
-  padding:10px 14px;background:rgba(255,255,255,.72);border:1px solid rgba(22,22,26,.08);border-radius:100px;
-  backdrop-filter:blur(8px);
-}
-.work-visual .cap::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--mint),var(--amber))}
-
-/* Couleurs de câbles & badges par flux métier */
-.cable-green{stroke:var(--mint)}
-.cable-amber{stroke:var(--amber)}
-.cable-violet{stroke:var(--violet)}
-.cable-cyan{stroke:var(--cyan)}
-.badge-excel{background:var(--emerald);color:#fff}
-.badge-sheets{background:var(--mint);color:#fff}
-.badge-n8n{background:var(--violet);color:#fff}
-.badge-powerbi{background:var(--amber);color:#16161A}
-.badge-whatsapp{background:#16A34A;color:#fff}
-
-.work-body{
-  padding:clamp(28px,4.2vw,72px);
-  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
-  background:linear-gradient(180deg,#FFFFFF 0%, #FBFAFF 100%);
-}
-.work-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
-.work-index{
-  font-family:var(--display);font-weight:900;font-stretch:120%;
-  font-size:clamp(64px,7vw,132px);line-height:.82;letter-spacing:-.05em;
-  color:transparent;-webkit-text-stroke:1px rgba(22,22,26,.25);
-  transition:all .5s var(--ease);
-}
-.work:hover .work-index{color:rgba(50,50,210,.06);-webkit-text-stroke-color:rgba(50,50,210,.35)}
-.work-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:300px}
-.work-tags span{
-  font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-  padding:9px 12px;border:1px solid var(--line);border-radius:100px;color:var(--ink-dim);background:#fff;
-}
-.work-name{
-  font-family:var(--display);font-weight:800;font-stretch:110%;text-transform:uppercase;
-  font-size:clamp(28px,3.6vw,58px);line-height:.96;letter-spacing:-.03em;
-  margin-top:18px;max-width:680px;
-}
-.work-desc{margin-top:16px;font-size:15px;line-height:1.9;color:var(--ink-dim);max-width:520px}
-.work-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.work-meta{display:flex;gap:28px;flex-wrap:wrap}
-.work-meta .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-.work-meta .v{font-size:14px;color:var(--ink);line-height:1.6}
-.work-link{
-  width:60px;height:60px;border:1px solid rgba(50,50,210,.3);border-radius:50%;
-  display:grid;place-items:center;font-size:20px;flex:none;
-  transition:transform .45s var(--ease),background .4s,color .4s,border-color .4s,box-shadow .4s;
-  background:#fff;
-}
-.work-link:hover{transform:translateY(-4px) rotate(-8deg);background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 16px 30px rgba(50,50,210,.22)}
-
-/* ============================================================
-   REVEAL & HOVER POLISH
-   ============================================================ */
-@media (hover:hover){
-  .svc,.work,.tool-card,.about-card{transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .4s var(--ease)}
-}
-
-/* ============================================================
-   ABOUT / PARCOURS
-   ============================================================ */
-.about{border-top:1px solid var(--line);background:rgba(255,255,255,.35)}
-.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,30px);margin-top:clamp(28px,3.5vw,50px)}
-.about-card{
-  padding:clamp(22px,2.4vw,34px);border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(180deg,#FFFFFF,#FBFAFF);
-  box-shadow:var(--shadow);
-  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
-}
-.about-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(22,22,26,.07);border-color:rgba(50,50,210,.18)}
-.about-card .eyebrow{margin-bottom:24px}
-.exp{padding:16px 0;border-bottom:1px solid var(--line)}
-.exp:last-child{border-bottom:0;padding-bottom:0}
-.exp:first-of-type{padding-top:0}
-.exp .period{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
-.exp h3{font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.exp .org{font-size:13px;color:var(--ink-dim);margin-top:5px;line-height:1.6}
-.exp p{font-size:13px;color:var(--ink-dim);margin-top:10px;line-height:1.8}
-.tool-list{display:flex;flex-wrap:wrap;gap:10px}
-.tool-list li{
-  font-size:13px;color:var(--ink-dim);padding:10px 0;border-bottom:1px solid var(--line);width:100%;
-  display:flex;align-items:center;gap:10px;
-}
-.tool-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);flex:none}
-.tool-list.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-.tool-list.cols li{width:auto}
-
-/* ============================================================
-   PROCESS / QUOTE
-   ============================================================ */
-.process{border-top:1px solid var(--line);padding-bottom:clamp(40px,5vw,72px)}
-.process-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,100px);align-items:start}
-.process .eyebrow{margin-bottom:24px}
-.process h2{font-size:clamp(34px,4.8vw,76px);max-width:760px}
-.pull{
-  margin-top:clamp(28px,4vw,56px);
-  padding:30px 0 0 28px;border-left:2px solid transparent;
-  border-image:linear-gradient(180deg,var(--mint),var(--accent),var(--amber)) 1;
-  max-width:620px;
-}
-.pull p{font-size:clamp(18px,1.8vw,26px);line-height:1.65;color:var(--ink);letter-spacing:-.01em}
-.pull footer{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-
-/* ============================================================
-   CONTACT / FOOTER
-   ============================================================ */
-.cta{
-  padding-block:clamp(90px,11vw,180px);
-  border-top:1px solid var(--line);
-  text-align:center;position:relative;overflow:hidden;
-  background:linear-gradient(180deg, rgba(241,241,254,.4), rgba(251,250,255,0) 35%);
-}
-.cta .glow{
-  position:absolute;left:50%;top:50%;width:min(70vw,900px);aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  background:radial-gradient(circle, rgba(50,50,210,.13) 0%, rgba(16,185,129,.08) 28%, rgba(245,158,11,.05) 48%, transparent 70%);
-  filter:blur(10px);pointer-events:none;animation:drift 12s ease-in-out infinite;
-}
-.cta .eyebrow{justify-content:center;margin-bottom:28px}
-.cta h2{
-  font-size:clamp(42px,8.5vw,140px);
-  line-height:.86;letter-spacing:-.045em;
-  max-width:1180px;margin-inline:auto;position:relative;
-}
-.cta h2 .line{display:block}
-.cta h2 .serif{font-family:'Georgia','Times New Roman',serif;font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.02em;color:var(--ink-dim);font-stretch:100%}
-.cta .sub{margin:28px auto 0;max-width:560px;font-size:16px;line-height:1.85;color:var(--ink-dim);position:relative}
-.cta .actions{margin-top:38px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;position:relative}
-.cta .direct{
-  margin-top:44px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;
-  color:var(--ink-dim);display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;position:relative;
-}
-.cta .direct a{border-bottom:1px solid rgba(50,50,210,.3);padding-bottom:2px;transition:color .3s,border-color .3s}
-.cta .direct a:hover{color:var(--accent);border-color:var(--accent)}
-.cta .direct span{color:rgba(22,22,26,.25)}
-
-/* footer */
+<div class="chapter-hud" id="chapter-hud" aria-hidden="true"><span class="ch-n">01</span><span class="ch-e">Anticipation</span><i></i></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="to-top" id="to-top" aria-label="Retour en haut">↑</button>
+<script src="main.js"></script>
+</body>
+</html>
