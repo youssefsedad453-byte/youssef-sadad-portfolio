@@ -6,7 +6,7 @@ Palette claire : fond ivoire `#FFFEFC`, surfaces blanches, encre profonde `#1616
 
 ## Ce que contient le site
 - **En-tête fixe** : logo « YOUSSEF SADAD » (SADAD en rouge), navigation, heure locale de Casablanca, accès CV, barre de progression, menu mobile.
-- **Hero** : deux lignes géantes (`AUTOMATISER` / `LE CONTRÔLE.`), note de positionnement, coordonnées et **diagramme SVG d'un workflow**.
+- **Hero** : deux lignes géantes (`AUTOMATISER` / `LE CONTROLE.`), note de positionnement, coordonnées et **diagramme SVG d'un workflow**.
 - **Bandeau animé** des outils (n8n, Power BI, IA générative, Sage, SAP…).
 - **Profil** : `2022` géant + 4 chiffres clés factuels avec comptage animé.
 - **Services** : accordéon de 7 domaines (reportings, stocks, KPI/budget, comptabilité, TVA/IS, trésorerie, sur mesure) avec outils mobilisés.
