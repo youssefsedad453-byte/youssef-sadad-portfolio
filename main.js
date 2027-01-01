@@ -50,7 +50,7 @@
       ${box(366,144,134,48,d.outputs[1],'n-out',3.1,7,8)}
 
       <line x1="16" y1="232" x2="504" y2="232" stroke="#000000" stroke-opacity=".16" stroke-width="1"/>
-      <text x="260" y="260" class="foot" text-anchor="middle">DÉCLENCHEMENT AUTOMATIQUE · CONTROLES · JOURNAL D'EXÉCUTION</text>
+      <text x="260" y="260" class="foot" text-anchor="middle">DÉCLENCHEMENT AUTOMATIQUE · CONTRÔLES · JOURNAL D'EXÉCUTION</text>
     </svg>`;
   }
 
@@ -121,7 +121,7 @@
       after:"L'OCR extrait les données des factures, le workflow vérifie les champs, prépare les écritures vers Sage, calcule les bases fiscales et programme les rappels.",
       gain:"Pour l'équipe : pièces lues et vérifiées automatiquement · échéances TVA et IS rappelées",
       tools:['n8n','IA générative (OCR)','Sage','Excel','Google Calendar'],
-      diagram:{sources:['Factures & pièces','Écritures Sage'],engine:'IA OCR + n8n',outputs:['Pièces controlées','TVA / IS + rappels']}
+      diagram:{sources:['Factures & pièces','Écritures Sage'],engine:'IA OCR + n8n',outputs:['Pièces contrôlées','TVA / IS + rappels']}
     },
     {
       company:'Orange', year:'2022',
@@ -268,7 +268,7 @@
   }
 
   /* ── ACTIVE LINK ───────────────────────────────────────────── */
-  const secs = ['top','studio','services','workflows','expriences','formation','contact'].map(id=> document.getElementById(id)).filter(Boolean);
+  const secs = ['top','studio','services','workflows','experiences','formation','contact'].map(id=> document.getElementById(id)).filter(Boolean);
   const sio = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(!e.isIntersecting) return;
@@ -368,7 +368,6 @@
     function tilt3d(el, maxX, maxY, shift){
       const st = {rx:0, ry:0, px:0, py:0, tx:0, ty:0, tpx:0, tpy:0, raf:0};
       function frame(){
-        // amortissement critique : pas de rebond, départ de la position réelle à l'écran
         st.rx += (st.tx - st.rx) * .16;
         st.ry += (st.ty - st.ry) * .16;
         st.px += (st.tpx - st.px) * .16;
@@ -439,7 +438,7 @@
   const fluxSteps = $$('.flux-step');
   const fluxDetail = $('#flux-detail');
   const fluxTexts = [
-    "01 · Comprendre : j'identifie le besoin, les écarts et les règles de controle avant toute automatisation.",
+    "01 · Comprendre : j'identifie le besoin, les écarts et les règles de contrôle avant toute automatisation.",
     "02 · Collecter : les exports ERP, fichiers Excel et relevés arrivent sans ressaisie manuelle.",
     "03 · Automatiser : n8n nettoie, vérifie et transmet les données selon des règles fiables.",
     "04 · Enrichir par l'IA : OCR, lecture des pièces et synthèse, toujours avec validation humaine.",
@@ -463,7 +462,6 @@
           box = $('#portraitTiles'), scene = $('#portraitScene');
     if(!hero || !visual || !box || !scene) return;
 
-    /* Calage de la photo : à droite sur PC, posée sur le paragraphe en téléphone */
     const mq = matchMedia('(max-width:860px)');
     const layout = () => {
       if(!slot) return;
@@ -484,7 +482,6 @@
     addEventListener('resize', layout, { passive:true });
     document.fonts?.ready.then(layout);
 
-    /* Découpe de la photo en petits carrés (8 × 16) */
     const COLS = 8, ROWS = 16, tiles = [];
     for(let r = 0; r < ROWS; r++){
       for(let c = 0; c < COLS; c++){
@@ -503,7 +500,6 @@
       }
     }
 
-    /* Éparpillement 3D + tours complets (nouveau à chaque détachement) */
     const scatter = () => {
       for(const t of tiles){
         const ang = Math.atan2(t.r - (ROWS - 1) / 2, t.c - (COLS - 1) / 2);
@@ -530,7 +526,6 @@
       for(const t of tiles){ t.last = ''; t.lastOp = ''; apply(t); }
     };
 
-    /* Moteur unique : rotation continue + aller-retour des carrés vers la photo */
     let spin = 0, spinTarget = 0, assembling = false, raf = 0, last = 0;
     const apply = (t) => {
       const p = t.p;
@@ -575,7 +570,6 @@
       }
     };
 
-    /* Cycle automatique : photo → carrés qui tournent → photo… sans bouton */
     let timer = 0;
     const attach = (initial) => {
       visual.classList.add('assembled');
@@ -628,7 +622,6 @@
       });
     }
 
-    /* Inclinaison 3D amortie au survol + dérive douce au scroll */
     if(!reduce){
       const t = { rx:4, ry:-6, tx:4, ty:-6 };
       let raf = 0;
@@ -655,60 +648,12 @@
         if(scrollRaf) return;
         scrollRaf = requestAnimationFrame(() => {
           scrollRaf = 0;
-          const y = Math.min(Math.max(window.scrollY, 0), 900);
-          if(y < 900) scene.style.setProperty('--py', (y * .12).toFixed(1) + 'px');
+          const y = Math.min(Math.max(window.scrollY, 0), innerHeight);
+          const progress = y / Math.max(innerHeight, 1);
+          visual.style.setProperty('--sy', (progress * -36).toFixed(1) + 'px');
         });
       };
       addEventListener('scroll', onScroll, { passive:true });
     }
   })();
-})();
-
-/* ══ COUCHE CINÉMATOGRAPHIQUE ADDITIVE (rien d'existant n'est modifié) ══ */
-(function cinematicLayer(){
-  if(document.querySelector('.cine-layer')) return;
-  const layer = document.createElement('div');
-  layer.className = 'cine-layer';
-  layer.setAttribute('aria-hidden','true');
-  layer.innerHTML = '<div class="cine-grain"></div><div class="cine-beam"></div><div class="cine-vignette"></div><div class="cine-cut"></div>';
-  document.body.appendChild(layer);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  /* Caméra amortie : la lumière suit le défilement avec inertie (e^-dt/120) */
-  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  let s = 0, goal = 0, last = 0, raf = 0;
-  const frame = now => {
-    const dt = Math.min(now - last, 50); last = now;
-    s += (goal - s) * (1 - Math.exp(-dt / 120));
-    layer.style.setProperty('--cine-p', s.toFixed(4));
-    layer.style.setProperty('--cine-x', (18 + s * 62).toFixed(1) + '%');
-    layer.style.setProperty('--cine-y', (14 + Math.sin(s * Math.PI * 2) * 9).toFixed(1) + '%');
-    if(Math.abs(goal - s) > .0002) raf = requestAnimationFrame(frame);
-    else { s = goal; raf = 0; }
-  };
-  const sync = () => {
-    goal = Math.min(1, Math.max(0, scrollY / maxScroll()));
-    if(!raf){ last = performance.now(); raf = requestAnimationFrame(frame); }
-  };
-  addEventListener('scroll', sync, { passive:true });
-  addEventListener('resize', sync, { passive:true });
-  sync();
-
-  /* Coupe lumineuse au passage d'un chapitre, comme un fondu au montage */
-  const chs = Array.from(document.querySelectorAll('[data-chapter][data-emotion]')).filter(el => el.classList.contains('section') || el.tagName === 'FOOTER' || el.classList.contains('hero'));
-  let prev = '';
-  const watch = () => {
-    const mark = scrollY + innerHeight * .42;
-    let active = chs[0];
-    for(const c of chs){ if(c.offsetTop <= mark) active = c; }
-    const id = active ? active.dataset.chapter : '';
-    if(prev && id && id !== prev){
-      layer.classList.remove('cut');
-      void layer.offsetWidth;
-      layer.classList.add('cut');
-    }
-    prev = id;
-  };
-  addEventListener('scroll', watch, { passive:true });
-  watch();
 })();
