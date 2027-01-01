@@ -1978,3 +1978,49 @@ body.ready .hero-type .display:hover .ltr{
   .cine-grain,.cine-layer.cut .cine-cut{animation:none}
   .cine-cut{display:none}
 }
+/* Fix mobile hero spacing & portrait position without touching PC */
+@media (max-width: 860px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--nav-h) + 16px);
+    padding-bottom: 20px;
+  }
+
+  /* حيد ليسباس الخاوي اللي كان كيدفع المحتوى */
+  .hero-slot {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* هبط التصويرة شوية لتحت باش الوجه يبان تحت العنوان */
+  .hero-visual {
+    top: calc(var(--vy, 50%) + 64px) !important;
+    z-index: 1;
+    --op-on: 0.34;
+    --op-off: 0.04;
+  }
+
+  .hero-portrait-scene {
+    transform: translate3d(0, calc(var(--py, 0px) + 32px), 0) rotateX(0deg) rotateY(0deg) !important;
+  }
+
+  .portrait-tile {
+    background-position: center top !important;
+  }
+
+  .hero-type {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta {
+    position: relative;
+    z-index: 4;
+    margin-top: 12px;
+    background: rgba(251, 253, 255, 0.88);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+  }
+}
